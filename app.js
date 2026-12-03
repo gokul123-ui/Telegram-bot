@@ -1,3 +1,4 @@
+const callai = require('./gemini');
 const {Telegraf}=require('telegraf')
 let dotenv=require('dotenv')
 dotenv.config()
@@ -8,5 +9,10 @@ bot.start((ctx)=>{
 bot.command('location',(ctx)=>{
     ctx.replyWithLocation(10.82696,77.0601)
 })
+bot.on('text', async (ctx) => { 
+    let response = await callai(ctx.message.text);
+    ctx.reply(response);
+})
+
 bot.launch();   
 console.log("bot started")
